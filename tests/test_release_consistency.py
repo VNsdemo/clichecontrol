@@ -16,18 +16,24 @@ def test_backend_version_remains_the_installed_base_and_vanilla_entry_is_preserv
 
 def test_react_release_version_and_update_manifest_exclude_operational_data():
     package = json.loads((ROOT / "frontend-react/package.json").read_text(encoding="utf-8"))
-    updater = (ROOT / "UPGRADE_REACT_EXPERIENCE_2_0.ps1").read_text(encoding="utf-8")
-    assert package["version"] == "2.0.0"
-    assert "currentVersion -ne '4.8.2'" in updater
+    updater = (ROOT / "UPGRADE_REACT_3_2.ps1").read_text(encoding="utf-8")
+    assert package["version"] == "3.2.0"
+    lock = json.loads((ROOT / "frontend-react/package-lock.json").read_text(encoding="utf-8"))
+    assert lock["version"] == "3.2.0"
+    assert lock["packages"][""]["version"] == "3.2.0"
+    assert "backendVersion -ne '4.8.2'" in updater
     manifest = updater.split("$manifest = @(", 1)[1].split(")", 1)[0]
     assert "frontend-react\\src" in manifest
-    assert "docs\\REACT_EXPERIENCE_2_0.md" in manifest
+    assert "docs\\BLUEPRINT_OPERATIONAL.md" in manifest
+    assert "docs\\PRODUCTION_READINESS.md" in manifest
     assert "docs\\REACT_COMPARATIVO.md" in manifest
-    assert "INSTRUCOES-REACT-COMPARATIVO.txt" in manifest
-    assert "INSTRUCOES-ATUALIZACAO-4.8.2.txt" in manifest
+    assert "INSTRUCOES-REACT-3.2.txt" in manifest
     assert "app\\static\\react-comparativo" not in manifest
     assert "data\\" not in manifest
     assert ".env" not in manifest
     assert "app\\main.py" not in manifest
-    assert "backups\\pre-react-experience-2.0-" in updater
-    assert "A SPA em /" in updater
+    assert "backups\\pre-react-blueprint-3.2-" in updater
+    assert "npm run typecheck" in updater
+    assert "npm test -- --run" in updater
+    assert "npm run build" in updater
+    assert "A entrada estável / não foi alterada" in updater
