@@ -27,3 +27,8 @@ out/
 .env
 .env.*
 *.log
+
+# complemento
+.pytest-tmp/
+.visual-experience-3-smoke-*/
+release-packages/
