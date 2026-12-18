@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
     [string]$ProjectRoot
@@ -101,7 +101,7 @@ foreach ($relative in $manifest) {
     }
 }
 
-Write-Host 'Clichê Control: atualizando a experiência React 3.1.0 → 3.2.0.' -ForegroundColor Cyan
+Write-Host 'Clichê Control: atualizando a experiência React 3.1.0 -> 3.2.0.' -ForegroundColor Cyan
 Write-Host 'Backend 4.8.2, SPA em /, banco, .env e fontes oficiais permanecem fora da atualização.' -ForegroundColor Yellow
 Write-Host "Snapshot: $backupRoot" -ForegroundColor Yellow
 
