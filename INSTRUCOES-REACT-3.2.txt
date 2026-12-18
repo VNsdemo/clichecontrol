@@ -1,0 +1,21 @@
+Clichê Control — React Experience 3.2.0
+
+Pré-requisitos:
+- Backend/instalação 4.8.2.
+- Windows PowerShell 5.1 ou PowerShell 7.
+- Node.js 24.x e npm.
+- Instalação existente em backup íntegro.
+
+Aplicação:
+1. Encerre o servidor Clichê Control.
+2. Extraia o pacote de atualização em uma pasta temporária, fora da instalação.
+3. Abra PowerShell na pasta extraída.
+4. Execute:
+   .\UPGRADE_REACT_3_2.ps1 -ProjectRoot "D:\SistemasPPP\ClicheControl-4.0.0\ClicheControl-4.0"
+5. Confira os testes, o build e o backup informados pelo script.
+6. Inicie o sistema e acesse /react. A rota / permanece a interface estável.
+
+O atualizador deve criar snapshot da fonte React e do bundle anterior, validar TypeScript, testes e build, e restaurar a versão anterior em caso de falha. Ele não deve alterar VERSION.txt, FastAPI, banco, .env, usuários, snapshots de origem, uploads ou planilhas oficiais.
+
+Homologação e requisitos de produção: docs/PRODUCTION_READINESS.md.
+Mapa Blueprint e critérios visuais: docs/BLUEPRINT_OPERATIONAL.md.

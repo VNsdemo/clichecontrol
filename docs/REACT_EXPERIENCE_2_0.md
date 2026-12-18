@@ -1,3 +1,5 @@
+> **Nota de versão:** este é o registro histórico da arquitetura React 2.0. A experiência atual é React 3.2.0 (backend 4.8.2), com o mapa Blueprint operacional documentado em [BLUEPRINT_OPERATIONAL.md](BLUEPRINT_OPERATIONAL.md). O procedimento de atualização vigente é `UPGRADE_REACT_3_2.ps1`; as instruções de homologação estão em [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md). As seções abaixo descrevem a base arquitetural introduzida na 2.0 e não devem ser lidas como instruções de release atuais.
+
 # React Experience 2.0
 
 ## Estado da entrega

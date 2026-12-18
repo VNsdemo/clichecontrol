@@ -45,29 +45,6 @@ app = FastAPI(title=APP_TITLE, version=APP_VERSION, docs_url="/api/docs" if sett
 app.include_router(api)
 static_path = Path(__file__).parent / "static"
 app.mount("/static", StaticFiles(directory=static_path), name="static")
-# Piloto React: publicado em rota paralela; a SPA estavel continua em "/".
-react_pilot_path = static_path / "react-pilot"
-react_pilot_path.mkdir(parents=True, exist_ok=True)
-# O Vite gera URLs /react-pilot-assets/assets/<arquivo>; montar a raiz do
-# build evita duplicar o segmento assets no caminho fisico.
-app.mount("/react-pilot-assets", StaticFiles(directory=react_pilot_path), name="react-pilot-assets")
-
-@app.get("/react-pilot", response_class=HTMLResponse)
-@app.get("/react-pilot/", response_class=HTMLResponse, include_in_schema=False)
-def react_pilot():
-    index_file = react_pilot_path / "index.html"
-    if not index_file.is_file():
-        return HTMLResponse(
-            "<!doctype html><html lang=\"pt-BR\"><meta charset=\"utf-8\"><title>Piloto React ainda nao compilado</title>"
-            "<body style=\"font:16px system-ui;padding:32px;background:#111923;color:#e8ecf3\">"
-            "<h1>Piloto React ainda nao compilado</h1>"
-            "<p>A interface estavel continua disponivel na <a href=\"/\" style=\"color:#ffb020\">pagina principal</a>.</p>"
-            "<p>Execute <code>BUILD_REACT_PILOT.ps1</code> na raiz do projeto para gerar a interface experimental.</p>"
-            "</body></html>",
-            status_code=503,
-        )
-    return FileResponse(index_file, media_type="text/html")
-
 # REACT COMPARATIVO: implementaÃ§Ã£o React completa, isolada da SPA original.
 react_comparativo_path = static_path / "react-comparativo"
 react_comparativo_path.mkdir(parents=True, exist_ok=True)

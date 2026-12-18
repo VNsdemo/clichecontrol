@@ -23,34 +23,39 @@ As cópias originais de `DBFTP(2).xlsx` e `Cliches.xlsx` também estão guardada
 
 A auditoria do banco local em 11/12/2026 encontrou 13.600 itens, 1.299 pastas e 30.654 placas físicas. Consulte `docs/BASE_REAL_IMPORTADA.md` para as contagens atuais, verificação de integridade e limites comprovados dos identificadores.
 
-## React Experience 2.1.0 — Visual Experience 3.1.1 (hotfix)
+## React Experience 3.2.0 — Blueprint operacional
 
-A interface React foi reconstruída em módulos e está disponível em `/react`; a interface vanilla permanece em `/`. A camada visual 3.1.1 corrige a distribuição do contexto de motion e mantém as melhorias da 3.1, que aprofunda os seis temas, o motion contextual, a galeria e o comportamento de navegação. A versão do backend e da instalação continua em `4.8.2`. Nenhuma promoção para a rota principal foi feita.
+A interface React funcional permanece organizada por áreas e utiliza as APIs existentes do FastAPI. Nesta revisão, a referência Blueprint foi incorporada ao dashboard como um mapa do controle físico alimentado pelos totais reais de `GET /api/dashboard`. Ela não simula prensas, máquinas, variações diárias ou movimentações. Busca, catálogo, pastas, placas, movimentações, histórico, localizador, revisões, integrações e administração continuam na aplicação funcional.
 
-Para atualizar o React já instalado, baixe `ClicheControl-React-Visual-3.1.1-ATUALIZACAO.zip`, extraia em uma pasta temporária e execute:
+O backend/instalação permanece em `4.8.2`. A interface React continua paralela em `/react`; a SPA vanilla em `/` não foi substituída. **Não promova a rota React para a entrada principal antes de homologar os fluxos ADM e Operador.**
+
+Para aplicar a atualização React em instalação 4.8.2, extraia o pacote em uma pasta temporária e execute:
 
 ```powershell
-Set-ExecutionPolicy -Scope Process Bypass -Force
-.\UPGRADE_VISUAL_EXPERIENCE_3_1_1.ps1 -ProjectRoot "D:\SistemasPPP\ClicheControl-4.0.0\ClicheControl-4.0"
+.\UPGRADE_REACT_3_2.ps1 -ProjectRoot "D:\SistemasPPP\ClicheControl-4.0.0\ClicheControl-4.0"
 ```
 
-O atualizador salva fonte e bundle anteriores, copia somente os arquivos React e documentos relacionados, executa o build e confere os assets de `/react`. Em falha, tenta restaurar os arquivos anteriores. Ele não atualiza o backend, banco, `.env`, arquivos oficiais ou a SPA em `/`. Guarde o snapshot `backups\pre-visual-experience-3.1.1-*` até a homologação.
+O atualizador cria snapshot da fonte React e do bundle, executa checagem TypeScript, testes e build e deve restaurar a versão anterior quando alguma validação falhar. Banco, `.env`, FastAPI, SPA vanilla, usuários, snapshots e planilhas oficiais ficam fora do manifesto de atualização.
 
-Build e validações:
+Validações manuais/automatizadas e limites de liberação estão descritos em `docs/PRODUCTION_READINESS.md`. A decisão visual do mapa está em `docs/BLUEPRINT_OPERATIONAL.md`; a arquitetura da experiência React está em `docs/REACT_EXPERIENCE_2_0.md`.
 
 ```powershell
 cd frontend-react
+npm ci
 npm run typecheck
 npm test -- --run
 npm run build
 ```
 
-As decisões visuais e de movimento estão em `docs/VISUAL_EXPERIENCE_3_1_1.md`; a arquitetura React, segurança e limitações operacionais estão em `docs/REACT_EXPERIENCE_2_0.md` e `docs/AUDITORIA_TECNICA_REACT_2_0.md`. A experiência React ainda não substitui a interface principal até completar a validação assistida dos fluxos de operador e ADM.
-Codigo-fonte completo sanitizado: `ClicheControl-4.8.2-React-Experience-2.1.0-CODIGO-FONTE.zip`. Nao contem bancos, `.env` real, fontes oficiais, backups ou dependencias instaladas.
+Não confunda build aprovado com liberação de produção: ainda são necessários homologação assistida, validação PostgreSQL multiusuário e restauração real do backup.
 
 ## Visual Experience 3.1.1
 
 A versão 3.1 aprofunda o movimento contextual, a seleção animada dos temas, as entradas sequenciadas do dashboard e o recolhimento da sidebar sem `display:none` no desktop. O backend continua em 4.8.2. Consulte `docs/VISUAL_EXPERIENCE_3_1_1.md`.
+
+## Organização do projeto
+
+A estrutura atual, comandos de instalação/desenvolvimento e limites de manutenção estão em [docs/REPOSITORY_STRUCTURE.md](docs/REPOSITORY_STRUCTURE.md). Os critérios de homologação e produção estão em [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md).
 
 ## Evolução visual 4.7.0
 

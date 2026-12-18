@@ -1,3 +1,12 @@
+## React Experience 3.2.0 — Blueprint operacional e reta final (2026-12-18)
+
+- Recuperada a experiência React funcional a partir da revisão anterior à demonstração Blueprint F1; telas operacionais, roteamento, sessão, cliente API e testes não são substituídos por um protótipo com contadores aleatórios.
+- Adicionado ao dashboard um mapa técnico responsivo alimentado por `GET /api/dashboard`: itens, pastas, placas físicas, conferência pendente e revisão.
+- Reforçada a semântica de estoque: endereço cadastrado não equivale a conferência física; nenhum número, máquina, prensa ou variação diária é simulado.
+- React versionado separadamente como 3.2.0; backend/instalação permanecem em 4.8.2. A rota React continua paralela em `/react`; a entrada vanilla em `/` não muda.
+- Adicionados teste de componente do mapa, documentos de decisão Blueprint e critérios de prontidão, instruções de atualização, atualizador incremental com snapshot/rollback e pipeline GitHub Actions para backend + React.
+- O pipeline e a homologação Windows/PostgreSQL precisam passar antes da liberação. Nenhum resultado de teste ou homologação é declarado nesta alteração.
+
 ## 2.2.3 — correção do carregamento visual (2026-12-18)
 
 - Corrigido o defeito que causava a interface desformatada mostrada na homologação: `liquid-minimal.css` existia no projeto, mas não era importado por `src/main.tsx`, portanto nunca entrava no bundle Vite.

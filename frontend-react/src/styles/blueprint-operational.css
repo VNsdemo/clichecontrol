@@ -1,0 +1,216 @@
+/* Blueprint Studio — technical drawing language for real operational data. */
+.cld-blueprint-map {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 18px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.cld-blueprint-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 17px;
+}
+.cld-blueprint-kicker,
+.cld-blueprint-revision,
+.cld-blueprint-node-head,
+.cld-blueprint-foot-source {
+  color: var(--dim);
+  font: 600 8px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 1.15px;
+  text-transform: uppercase;
+}
+.cld-blueprint-kicker { color: var(--accent); }
+.cld-blueprint-head h2 {
+  margin: 6px 0 4px;
+  color: var(--text);
+  font-size: 15px;
+  letter-spacing: -.3px;
+}
+.cld-blueprint-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+.cld-blueprint-revision {
+  flex: 0 0 auto;
+  padding: 6px 8px;
+  border: 1px solid var(--line2);
+  border-radius: 4px;
+}
+.cld-blueprint-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+.cld-blueprint-node {
+  position: relative;
+  min-width: 0;
+  min-height: 112px;
+  padding: 12px 11px;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  background: var(--panel2);
+}
+.cld-blueprint-node:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: -15px;
+  width: 14px;
+  border-top: 1px solid var(--accent);
+  opacity: .75;
+}
+.cld-blueprint-node-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 20px;
+  color: var(--muted);
+  font-size: 7px;
+  letter-spacing: .65px;
+}
+.cld-blueprint-index {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  place-items: center;
+  border: 1px solid var(--line2);
+  border-radius: 4px;
+  color: var(--accent);
+  font-size: 8px;
+}
+.cld-blueprint-node strong {
+  display: block;
+  margin: 13px 0 3px;
+  color: var(--text);
+  font: 700 clamp(20px, 2vw, 26px)/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+}
+.cld-blueprint-node p {
+  margin: 0;
+  color: var(--dim);
+  font-size: 8px;
+  line-height: 1.45;
+}
+.cld-blueprint-foot {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+}
+.cld-blueprint-foot-mark {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  place-items: center;
+  border: 1px solid var(--line2);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 10px;
+}
+.cld-blueprint-foot p {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
+.cld-blueprint-foot-source { color: var(--dim); font-size: 7px; }
+
+/* The blueprint theme adds drafting-grid paper, registration corners and mono labels. */
+:root[data-theme="blueprint-studio"] .cld-blueprint-map {
+  border-color: rgba(79, 174, 211, .35);
+  border-radius: 4px;
+  background-color: #071725;
+  background-image:
+    linear-gradient(rgba(68, 153, 190, .075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(68, 153, 190, .075) 1px, transparent 1px),
+    linear-gradient(rgba(68, 153, 190, .025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(68, 153, 190, .025) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 6px 6px, 6px 6px;
+  box-shadow: inset 0 0 0 5px rgba(39, 166, 202, .025);
+}
+:root[data-theme="blueprint-studio"] .cld-blueprint-map::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(76, 169, 207, .14);
+  pointer-events: none;
+}
+:root[data-theme="blueprint-studio"] .cld-blueprint-head h2 {
+  color: #e5f4fa;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .2px;
+}
+:root[data-theme="blueprint-studio"] .cld-blueprint-kicker { color: #77d3eb; }
+:root[data-theme="blueprint-studio"] .cld-blueprint-revision {
+  border-color: rgba(119, 211, 235, .28);
+  border-radius: 2px;
+  color: #9cc9d7;
+}
+:root[data-theme="blueprint-studio"] .cld-blueprint-node {
+  border-color: rgba(83, 176, 215, .34);
+  border-radius: 2px;
+  background: linear-gradient(145deg, rgba(18, 56, 78, .92), rgba(7, 28, 44, .96));
+  box-shadow: inset 0 1px rgba(179, 235, 249, .035);
+}
+:root[data-theme="blueprint-studio"] .cld-blueprint-node::before,
+:root[data-theme="blueprint-studio"] .cld-blueprint-node::after {
+  border-color: #5ab8d8;
+}
+:root[data-theme="blueprint-studio"] .cld-blueprint-node-head {
+  color: #9cc9d7;
+  font-size: 7px;
+  letter-spacing: .55px;
+}
+:root[data-theme="blueprint-studio"] .cld-blueprint-index {
+  border-color: rgba(119, 211, 235, .3);
+  border-radius: 1px;
+  color: #f0bc55;
+}
+:root[data-theme="blueprint-studio"] .cld-blueprint-node strong {
+  color: #f0f8fc;
+}
+:root[data-theme="blueprint-studio"] .cld-blueprint-node p { color: #85b1c4; }
+:root[data-theme="blueprint-studio"] .cld-blueprint-foot {
+  border-top-color: rgba(83, 176, 215, .25);
+}
+:root[data-theme="blueprint-studio"] .cld-blueprint-foot-mark {
+  border-color: rgba(119, 211, 235, .3);
+  color: #f0bc55;
+}
+:root[data-theme="blueprint-studio"] .cld-blueprint-foot p { color: #9cc9d7; }
+:root[data-theme="blueprint-studio"] .cld-blueprint-foot-source { color: #77a7bb; }
+
+@media (max-width: 1100px) {
+  .cld-blueprint-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cld-blueprint-node:nth-child(3)::after { display: none; }
+}
+@media (max-width: 700px) {
+  .cld-blueprint-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .cld-blueprint-node::after { display: none; }
+  .cld-blueprint-node { min-height: 100px; }
+  .cld-blueprint-foot { align-items: flex-start; flex-wrap: wrap; }
+  .cld-blueprint-foot-source { flex-basis: 100%; margin-left: 27px; }
+}
+@media (max-width: 420px) {
+  .cld-blueprint-map { padding: 13px; }
+  .cld-blueprint-head { flex-direction: column; }
+  .cld-blueprint-grid { grid-template-columns: 1fr 1fr; }
+  .cld-blueprint-node { padding: 10px 8px; }
+  .cld-blueprint-node-head { font-size: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cld-blueprint-node { transition: none !important; }
+}
