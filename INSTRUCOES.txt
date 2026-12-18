@@ -1,0 +1,4 @@
+Cliche Control 4.8.2 — Liquid Glass 3.3.0
+Extraia este pacote na raiz do projeto e execute:
+powershell -ExecutionPolicy Bypass -File .\update\UPGRADE_LIQUID_GLASS_3_3.ps1 -ProjectRoot .
+O instalador cria backup, verifica TypeScript/testes, recompila o React e faz rollback se falhar.

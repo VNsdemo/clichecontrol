@@ -1,0 +1,9 @@
+Clichê Control 4.8.1 — correção de rolagem
+
+1. Encerre o servidor do Clichê Control (Ctrl+C).
+2. Faça uma cópia do ZIP de atualização.
+3. Extraia o conteúdo de ClicheControl-4.8.1-ATUALIZACAO.zip diretamente na raiz da instalação atual 4.8.0, ao lado de VERSION.txt, app/ e data/.
+4. Abra PowerShell nessa pasta e execute: .\ATUALIZAR_4_8_1.ps1
+5. Se a validação concluir, inicie novamente com .\INICIAR_LOCAL.ps1.
+
+O atualizador exige VERSION.txt = 4.8.0, cria snapshot de segurança do SQLite e cópia dos arquivos substituídos, valida a aplicação e faz rollback do código se a validação falhar. Nenhuma migração é executada e nenhum dado operacional é alterado.

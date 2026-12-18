@@ -1,0 +1,22 @@
+CLICHE CONTROL — LIQUID GLASS 3.3.0
+
+Esta atualização corrige a abordagem visual do pacote 3.2.0. Não é apenas blur/backdrop-filter: ela inclui refração da imagem de fundo via SVG feDisplacementMap sobre uma cópia não interativa e sincronizada do conteúdo, com bordas de lente, separação cromática discreta e reflexo especular que acompanha o ponteiro.
+
+INSTALAÇÃO (Windows PowerShell 5.1)
+1. Faça um backup normal do projeto.
+2. Extraia o conteúdo do ZIP na raiz do ClicheControl-4.0, mantendo a pasta update.
+3. Execute na raiz do projeto:
+   powershell -ExecutionPolicy Bypass -File .\update\UPGRADE_LIQUID_GLASS_3_3.ps1 -ProjectRoot .
+4. O instalador cria snapshot próprio, executa typecheck, testes e build React.
+5. Se qualquer validação falhar, restaura os arquivos React e o bundle anterior automaticamente.
+6. Abra /react e selecione o tema Liquid Glass. O efeito óptico é ativado automaticamente; o toggle "Vidro óptico e refração" também pode ser ajustado manualmente.
+
+PRÉ-REQUISITOS
+- Backend 4.8.2.
+- frontend-react/package.json na versão 2.1.0.
+- Dependências npm já instaladas na pasta frontend-react.
+
+ESCOPO
+- Altera somente arquivos do frontend React e notas de versão.
+- Não abre nem altera banco, dados de produção, backend, .env, uploads ou a SPA original (/).
+- A técnica é uma aproximação web do material Liquid Glass. O navegador não tem acesso ao compositor nativo da Apple; portanto, não é uma reprodução nativa 1:1.

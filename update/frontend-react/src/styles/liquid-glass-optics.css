@@ -1,0 +1,191 @@
+/* True optical treatment for Liquid Glass: a live refracted content clone plus a responsive specular surface. */
+@property --cc-glass-x { syntax: '<percentage>'; inherits: true; initial-value: 22%; }
+@property --cc-glass-y { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+:root[data-theme="liquid-glass"].fx-glass .cc-sidebar,
+:root[data-theme="liquid-glass"].fx-glass .cc-topbar {
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+/* Undo the 3.2 glassmorphism pseudo-sheet; the optics layer below owns these surfaces. */
+:root[data-theme="liquid-glass"].fx-glass .cc-sidebar::before,
+:root[data-theme="liquid-glass"].fx-glass .cc-topbar::before { content: none !important; }
+:root[data-theme="liquid-glass"].fx-glass .cc-sidebar { border-radius: 25px; }
+:root[data-theme="liquid-glass"].fx-glass .cc-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-radius: 20px;
+}
+:root[data-theme="liquid-glass"].fx-glass .cc-sidebar > .cc-sidebar-rail,
+:root[data-theme="liquid-glass"].fx-glass .cc-sidebar > .cc-sidebar-panel,
+:root[data-theme="liquid-glass"].fx-glass .cc-topbar > :not(.cc-liquid-optics) {
+  position: relative;
+  z-index: 2;
+}
+
+.cc-liquid-optics {
+  --cc-glass-radius: 20px;
+  --cc-glass-x: 22%;
+  --cc-glass-y: 0%;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, .58);
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(230,238,255,.018) 42%, rgba(9,16,29,.12));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.88),
+    inset 1px 0 0 rgba(255,255,255,.34),
+    inset -1px 0 0 rgba(201,220,255,.16),
+    inset 0 -1px 0 rgba(5,10,26,.32),
+    0 15px 42px rgba(2,6,21,.22),
+    0 2px 7px rgba(2,6,21,.14);
+}
+.cc-liquid-optics__refraction {
+  position: absolute;
+  z-index: 0;
+  left: -42px;
+  top: -42px;
+  overflow: hidden;
+  transform: translateZ(0);
+  transform-origin: top left;
+  opacity: .92;
+  will-change: filter;
+}
+.cc-liquid-optics__clone {
+  position: absolute;
+  left: 42px;
+  top: 42px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cc-liquid-optics-scene {
+  box-sizing: border-box !important;
+  scrollbar-width: none !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+.cc-liquid-optics-scene::-webkit-scrollbar,
+.cc-liquid-optics-scene *::-webkit-scrollbar { display: none !important; }
+.cc-liquid-optics-scene * {
+  pointer-events: none !important;
+  animation: none !important;
+  caret-color: transparent !important;
+}
+.cc-liquid-optics__body {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(100% 72% at 0% 0%, rgba(255,255,255,.22), transparent 56%),
+    radial-gradient(74% 58% at 100% 100%, rgba(162,194,224,.09), transparent 68%),
+    linear-gradient(145deg, rgba(232,238,250,.095), rgba(255,255,255,.018) 38%, rgba(8,15,27,.19) 100%);
+  -webkit-backdrop-filter: blur(1.8px) saturate(1.55) contrast(1.06);
+  backdrop-filter: blur(1.8px) saturate(1.55) contrast(1.06);
+}
+.cc-liquid-optics__specular {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 44% 32% at var(--cc-glass-x) var(--cc-glass-y), rgba(255,255,255,.34), transparent 72%),
+    radial-gradient(ellipse 72% 14% at 14% 0%, rgba(255,255,255,.22), transparent 78%),
+    linear-gradient(112deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.10) 6%, transparent 18% 76%, rgba(187,214,244,.13) 100%),
+    linear-gradient(180deg, rgba(255,255,255,.24), transparent 12% 82%, rgba(5,10,25,.11));
+  opacity: .88;
+  mix-blend-mode: screen;
+  transition: opacity 240ms ease, --cc-glass-x 420ms cubic-bezier(.2,.75,.2,1), --cc-glass-y 420ms cubic-bezier(.2,.75,.2,1);
+}
+.cc-liquid-optics__rim {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border: 1px solid rgba(255,255,255,.36);
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(13,20,38,.10), inset 0 1px 8px rgba(255,255,255,.22), inset 0 -9px 24px rgba(1,6,20,.12);
+}
+.cc-liquid-optics__rim::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(150deg, rgba(255,255,255,.48), transparent 23% 70%, rgba(154,196,234,.24));
+  opacity: .7;
+}
+.cc-liquid-optics__filters { position: absolute; width: 0; height: 0; overflow: hidden; }
+.cc-liquid-optics--sidebar .cc-liquid-optics__body {
+  background:
+    radial-gradient(ellipse 82% 44% at 10% 2%, rgba(255,255,255,.16), transparent 78%),
+    radial-gradient(ellipse 88% 45% at 96% 86%, rgba(149,196,218,.08), transparent 78%),
+    linear-gradient(145deg, rgba(237,242,250,.075), rgba(20,28,49,.13) 48%, rgba(11,21,36,.22));
+}
+.cc-liquid-optics--topbar .cc-liquid-optics__body {
+  background:
+    radial-gradient(ellipse 52% 120% at 8% 0%, rgba(255,255,255,.20), transparent 72%),
+    radial-gradient(ellipse 55% 140% at 98% 100%, rgba(151,196,222,.08), transparent 72%),
+    linear-gradient(110deg, rgba(237,242,250,.09), rgba(255,255,255,.022) 46%, rgba(14,24,42,.17));
+}
+:root[data-theme="liquid-glass"].fx-glass .cc-rail-active,
+:root[data-theme="liquid-glass"].fx-glass .cc-nav-group button.active {
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 11px;
+  background:
+    radial-gradient(ellipse 88% 110% at 16% -14%, rgba(255,255,255,.40), transparent 74%),
+    linear-gradient(135deg, rgba(220,230,247,.18), rgba(124,172,194,.10) 68%, rgba(255,255,255,.045));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.72),
+    inset 0 -1px 0 rgba(189,220,234,.32),
+    0 7px 19px rgba(2,6,22,.22),
+    0 0 16px rgba(188,211,233,.08);
+  -webkit-backdrop-filter: blur(11px) saturate(185%);
+  backdrop-filter: blur(11px) saturate(185%);
+}
+:root[data-theme="liquid-glass"].fx-glass .cc-rail-active { border-radius: 13px; }
+:root[data-theme="liquid-glass"].fx-glass .cc-sidebar-toggle,
+:root[data-theme="liquid-glass"].fx-glass .cc-command-trigger,
+:root[data-theme="liquid-glass"].fx-glass .cc-btn:not(.primary) {
+  border-color: rgba(245,248,255,.34);
+  background:
+    radial-gradient(ellipse 90% 120% at 15% -20%, rgba(255,255,255,.34), transparent 76%),
+    linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.025)),
+    rgba(34,44,68,.26);
+  box-shadow: inset 0 1px rgba(255,255,255,.48), inset 0 -1px rgba(3,8,23,.24), 0 5px 14px rgba(1,5,18,.16);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+}
+:root[data-theme="liquid-glass"].fx-glass .cc-btn.primary {
+  border: 1px solid rgba(255,255,255,.68);
+  background: linear-gradient(145deg, #f5f2ff 0%, #c9c0ff 50%, #95e5da 112%);
+  color: #211b39;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.96), inset 0 -2px 5px rgba(65,56,129,.18), 0 7px 18px rgba(139,126,238,.20);
+}
+:root[data-theme="liquid-glass"].fx-glass .cc-modal,
+:root[data-theme="liquid-glass"].fx-glass .cc-drawer,
+:root[data-theme="liquid-glass"].fx-glass .cc-command-palette,
+:root[data-theme="liquid-glass"].fx-glass .cc-toast {
+  border: 1px solid rgba(246,249,255,.38);
+  background:
+    radial-gradient(ellipse 90% 54% at 8% 0%, rgba(255,255,255,.18), transparent 74%),
+    linear-gradient(145deg, rgba(202,207,244,.14), rgba(22,31,51,.76) 58%, rgba(16,31,45,.88));
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.55), inset 0 -1px rgba(0,0,0,.24), 0 28px 76px rgba(0,0,0,.43);
+  -webkit-backdrop-filter: blur(28px) saturate(185%) contrast(1.08);
+  backdrop-filter: blur(28px) saturate(185%) contrast(1.08);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .cc-liquid-optics { display: none !important; }
+  :root[data-theme="liquid-glass"].fx-glass .cc-sidebar,
+  :root[data-theme="liquid-glass"].fx-glass .cc-topbar { background: rgba(23,31,51,.96) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-liquid-optics__specular { transition: none; }
+}
+@media (max-width: 900px) {
+  .cc-liquid-optics--sidebar { border-radius: 0 19px 19px 0; }
+}

@@ -1,0 +1,22 @@
+CLICHÊ CONTROL — REACT EXPERIENCE 2.0
+====================================
+
+O React 2.0 é publicado em /react. A SPA vanilla continua em /. A versão base do backend permanece 4.8.2.
+
+APLICAÇÃO DO PACOTE INCREMENTAL
+
+1. Pare o servidor do Clichê Control.
+2. Extraia ClicheControl-React-2.0.0-ATUALIZACAO.zip em uma pasta temporária. Não extraia sobre a instalação.
+3. Execute Windows PowerShell 5.1 na pasta temporária:
+
+   Set-ExecutionPolicy -Scope Process Bypass -Force
+   .\UPGRADE_REACT_EXPERIENCE_2_0.ps1 -ProjectRoot "D:\ClicheControl"
+
+4. O script exige VERSION.txt = 4.8.2, salva a fonte e o bundle React anteriores, aplica o frontend e compila a rota /react. Em caso de erro, restaura a versão anterior.
+5. Inicie o sistema e confira / e /react. Homologue os fluxos operacionais com operador e ADM em ambiente controlado antes de liberar a nova interface.
+
+Node.js 22.12+ ou 20.19+ e npm são necessários para o build. Se a instalação já possui Vite em node_modules, o script reutiliza as dependências existentes. Nenhuma dependência React é instalada na instalação operacional quando o Vite já está presente.
+
+O pacote não contém banco, .env, .venv, node_modules, uploads, planilhas ou backups. Não executa migração. O snapshot de rollback fica em backups\pre-react-experience-2.0-*.
+
+Documentação: docs\REACT_EXPERIENCE_2_0.md e docs\AUDITORIA_TECNICA_REACT_2_0.md.

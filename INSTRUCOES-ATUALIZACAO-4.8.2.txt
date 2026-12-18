@@ -1,0 +1,5 @@
+Clichê Control 4.8.2 — nota histórica sobre a atualização do backend
+
+Este arquivo descrevia a atualização da versão 4.8.1 para 4.8.2. No projeto atual, VERSION.txt já registra 4.8.2 e o script ATUALIZAR_4_8_2.ps1 citado nas instruções antigas não está presente. Portanto, não execute os passos históricos deste arquivo nem trate o texto como um pacote de atualização disponível.
+
+Para aplicar a experiência React 2.0 na rota paralela /react, use INSTRUCOES-REACT-COMPARATIVO.txt e o pacote ClicheControl-React-2.0.0-ATUALIZACAO.zip. Essa atualização exige VERSION.txt = 4.8.2 e não modifica o backend nem o banco.

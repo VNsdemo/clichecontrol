@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#143541">
+  <meta name="color-scheme" content="light">
+  <title>Clichê Control 4.4.0</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23143541'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='21' font-family='sans-serif' font-weight='700' fill='%23e6a14e'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/app.css?v=4.4.0-r16">
+</head>
+<body>
+  <div id="login-screen" class="login-screen hidden">
+    <div class="login-panel">
+      <div class="brand-lockup"><div class="brand-mark">CC</div><div><strong>Clichê Control</strong><span>GESTÃO DE ESTOQUE FÍSICO</span></div></div>
+      <div class="login-copy"><p class="eyebrow">ACESSO CORPORATIVO</p><h1>Controle preciso.<br><em>Estoque sob domínio.</em></h1><p>Entre com sua conta individual para acessar a operação.</p></div>
+      <form id="login-form" class="form-stack">
+        <label>Usuário<input name="username" autocomplete="username" required placeholder="Seu usuário"></label>
+        <label>Senha<input name="password" type="password" autocomplete="current-password" required placeholder="Sua senha"></label>
+        <p id="login-error" class="form-error"></p>
+        <button class="btn btn-primary btn-wide" type="submit">Entrar no sistema <span>↗</span></button>
+      </form>
+      <div class="login-foot">Acesso individual · Operações auditadas · Ambiente interno</div>
+    </div>
+    <div class="login-art"><div class="art-grid"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-copy"><span class="eyebrow">PP PRINT · CONTROLE OPERACIONAL</span><h2>Cada item.<br>Cada localização.<br><em>Uma operação rastreável.</em></h2><div class="art-line"></div><p>Itens, jogos e pastas em primeiro plano. Placas físicas no contexto certo.</p></div><div class="art-meta">CONTROLE FÍSICO / 04.4</div></div>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand"><div class="brand-mark brand-mark-pp">PP</div><div class="side-brand-copy"><strong>Clichê Control</strong><span>PP PRINT · CONTROLE DE CLICHÊS</span></div><span class="side-build">04.4</span></div>
+      <div class="side-section-label">ROTINA</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span> Início</button>
+        <button class="nav-item" data-view="consult"><span class="nav-icon">⌕</span> Consulta</button>
+        <button class="nav-item" data-view="folders"><span class="nav-icon">▤</span> Pastas e jogos</button>
+        <button class="nav-item" data-view="movements"><span class="nav-icon">⇄</span> Movimentações</button>
+        <button class="nav-item" data-view="history"><span class="nav-icon">◷</span> Histórico</button>
+        <button class="nav-item" data-view="locator"><span class="nav-icon">▤</span> Localizador</button>
+      </nav>
+      <div class="side-section-label">ACERVO</div>
+      <nav class="side-nav">
+        <button class="nav-item" data-view="relationships"><span class="nav-icon">⌘</span> Aproveitamentos</button>
+        <button class="nav-item" data-view="plates"><span class="nav-icon">▧</span> Placas físicas</button>
+      </nav>
+      <div class="side-section-label admin-only">ADMINISTRAÇÃO</div>
+      <nav class="side-nav admin-only">
+        <button class="nav-item" data-view="register"><span class="nav-icon">＋</span> Cadastro</button>
+        <button class="nav-item" data-view="admin"><span class="nav-icon">⚙</span> Painel ADM</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="system-status"><span class="status-dot"></span><div><strong>Sistema operacional</strong><small>Ambiente conectado</small></div><span class="status-live">ON</span></div><div class="side-version">CLICHÊ CONTROL <span>v4.4.0</span></div></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button id="mobile-menu" class="icon-btn mobile-only" aria-label="Menu">☰</button><div class="breadcrumb">PP PRINT <span>/</span> <strong id="crumb">INÍCIO</strong></div></div>
+        <div class="topbar-search searchbar-primary" style="flex:1;max-width:720px"><span aria-hidden="true">⌕</span><input id="quick-search" type="search" placeholder="Código do item, COBOL, impressão, GAR ou pasta…" autocomplete="off"><button id="quick-search-btn" class="quick-search-btn" aria-label="Buscar">⌕</button></div>
+        <div class="topbar-right"><div class="top-date" id="today-label">AMBIENTE INTERNO</div><div class="user-menu"><div class="avatar" id="user-avatar">U</div><div class="user-meta"><strong id="user-name">Usuário</strong><span id="user-role">Operador</span></div><button id="shortcuts-btn" class="icon-btn" title="Atalhos de teclado">⌘</button><button id="logout-btn" class="icon-btn" title="Sair">⇥</button></div></div>
+      </header>
+      <div id="content" class="content-area"><div class="page-loading">Preparando o ambiente…</div></div>
+    </main>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <script type="module" src="/static/js/app.js?v=4.4.0-r21"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+CLICHÊ CONTROL 4.8.0 — ATUALIZAÇÃO DE INSTALAÇÃO EXISTENTE
+
+1. Confirme que o servidor foi encerrado com Ctrl+C. Este ZIP atualiza uma instalação 4.7.0 existente e não contém banco, uploads ou .env.
+2. Extraia o conteúdo do ZIP na raiz da pasta atual `ClicheControl-4.0`, mantendo a pasta `update` e o arquivo `ATUALIZAR_4_8.ps1` no mesmo nível.
+3. Abra PowerShell nessa pasta.
+4. Execute:
+   Set-ExecutionPolicy -Scope Process Bypass -Force
+   .\ATUALIZAR_4_8.ps1
+5. Quando aparecer `Atualização 4.8.0 aplicada e validada`, inicie com duplo clique em `INICIAR_LOCAL.bat` ou use `.\INICIAR_LOCAL.ps1`.
+6. O navegador abrirá em http://127.0.0.1:8000.
+
+O atualizador exige a versão 4.7.0, cria um snapshot consistente do SQLite em modo de leitura e uma cópia dos arquivos de programa antes de substituí-los. Ele preserva o banco operacional, `.env`, `.venv`, uploads, contas e planilhas oficiais. A 4.8.0 não executa migração de banco nem altera registros.
+
+O movimento premium é opcional, controlado individualmente na área Aparência, e respeita a preferência de redução de movimento do sistema operacional.
+
+Para vários operadores, a TI deve manter a implantação PostgreSQL na rede interna e seguir `docs/IMPLANTACAO_REDE.md`.
